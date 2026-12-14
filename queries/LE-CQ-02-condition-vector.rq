@@ -1,0 +1,2 @@
+PREFIX le: <https://w3id.org/truth-metric/le#>
+SELECT (COUNT(?cv) AS ?count) WHERE { ?cv a le:ConditionVector . }
