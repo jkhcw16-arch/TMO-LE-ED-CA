@@ -1,0 +1,9 @@
+@prefix le: <https://w3id.org/truth-metric/le#> .
+@prefix ex: <urn:tmo-le:example:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+ex:s a le:SourceRecord . ex:e a le:EvidenceItem . ex:f a le:AtomicFactRecord ; le:sourceRecord ex:s .
+ex:q a le:QualifiedFactRecord ; le:qualifiedFrom ex:f . ex:a a le:Actor . ex:x a le:Action .
+ex:aa a le:ActorAttribution ; le:attributesActor ex:a ; le:attributesAction ex:x ; le:usesEvidence ex:e .
+ex:r a le:RoleAssignment ; le:supportedByAttribution ex:aa .
+ex:ac a le:ActionConsequence ; le:antecedentAction ex:x ; le:usesEvidence ex:e .
+ex:cv a le:ConditionVector ; le:narrativeDominance 0.2 ; le:targetDelegitimization 0.0 ; le:punitiveEscalation 0.1 ; le:oversightAvoidance 0.0 ; le:coordinationStrength 0.3 ; le:intimidationPressure 0.0 ; le:rightsInterference 0.2 ; le:coordinationEvidence ex:e ; le:identifiedRightBasis "example-policy-basis" .
