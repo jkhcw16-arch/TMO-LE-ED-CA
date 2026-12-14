@@ -1,0 +1,58 @@
+{
+  "ontology_triples": 166,
+  "fixtures": {
+    "valid/reference-case.ttl": {
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    "invalid/role-without-attribution.ttl": {
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    "invalid/coordination-without-evidence.ttl": {
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    "invalid/rights-without-basis.ttl": {
+      "expected": false,
+      "actual": false,
+      "pass": true
+    }
+  },
+  "queries": {
+    "LE-CQ-01-role-attribution.rq": {
+      "expected": {
+        "ask": true
+      },
+      "actual": {
+        "ask": true
+      },
+      "pass": true,
+      "class": "FIXED"
+    },
+    "LE-CQ-02-condition-vector.rq": {
+      "expected": {
+        "rows": 1
+      },
+      "actual": {
+        "rows": 1
+      },
+      "pass": true,
+      "class": "FIXED"
+    },
+    "LE-CQ-03-legal-separation.rq": {
+      "expected": {
+        "ask": false
+      },
+      "actual": {
+        "ask": false
+      },
+      "pass": true,
+      "class": "FIXED"
+    }
+  },
+  "status": "PASS"
+}
