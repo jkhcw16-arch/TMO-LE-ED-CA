@@ -1,0 +1,1 @@
+@prefix le: <https://w3id.org/truth-metric/le#> . @prefix ex: <urn:tmo-le:invalid:> . ex:r a le:RoleAssignment .

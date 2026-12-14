@@ -1,0 +1,1 @@
+@prefix le: <https://w3id.org/truth-metric/le#> . @prefix ex: <urn:tmo-le:invalid:> . ex:cv a le:ConditionVector ; le:narrativeDominance 0.0 ; le:targetDelegitimization 0.0 ; le:punitiveEscalation 0.0 ; le:oversightAvoidance 0.0 ; le:coordinationStrength 0.0 ; le:intimidationPressure 0.0 ; le:rightsInterference 0.9 .

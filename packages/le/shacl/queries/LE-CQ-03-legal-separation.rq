@@ -1,0 +1,2 @@
+PREFIX le: <https://w3id.org/truth-metric/le#>
+ASK { ?x a le:Assessment, le:LegalDetermination . }

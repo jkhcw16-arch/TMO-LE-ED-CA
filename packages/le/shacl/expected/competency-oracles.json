@@ -1,0 +1,5 @@
+{
+  "LE-CQ-01-role-attribution.rq": {"class":"FIXED","ask":true},
+  "LE-CQ-02-condition-vector.rq": {"class":"FIXED","rows":1},
+  "LE-CQ-03-legal-separation.rq": {"class":"FIXED","ask":false}
+}

@@ -1,0 +1,2 @@
+PREFIX le: <https://w3id.org/truth-metric/le#>
+ASK { ?r a le:RoleAssignment ; le:supportedByAttribution ?a . ?a a le:ActorAttribution . }
