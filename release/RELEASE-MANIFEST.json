@@ -1,0 +1,159 @@
+{
+  "schema": "TMO-LE-RELEASE-MANIFEST-0.1",
+  "profile": "TMO-LE",
+  "version": "0.1.0-candidate",
+  "canonical_parent_iri": "https://w3id.org/truth-metric",
+  "artifact_count": 29,
+  "artifacts": [
+    {
+      "path": "docs/README.md",
+      "sha256": "8ba54a9b6fc975da1b18c06e776f0424f5334dd364a7ce6cfc974d73cd327e4e",
+      "bytes": 525
+    },
+    {
+      "path": "expected/competency-oracles.json",
+      "sha256": "de4ce263d0843dc7309285c65125a5358a2f4a38bb3e1ccd889fd3a829818625",
+      "bytes": 194
+    },
+    {
+      "path": "fixtures/invalid/coordination-without-evidence.ttl",
+      "sha256": "e4ad5a41fba7864ace95d37e6f3c497b17e867572029fcc18a46412e23b1f7b1",
+      "bytes": 319
+    },
+    {
+      "path": "fixtures/invalid/rights-without-basis.ttl",
+      "sha256": "24164f2d74397ebd154d8543c490020e04b299070a5a7719c026259327cb8d07",
+      "bytes": 319
+    },
+    {
+      "path": "fixtures/invalid/role-without-attribution.ttl",
+      "sha256": "3326319fa1c3a91b9beddb6d79db9737c3604897d4b55a9752a0749a39df93b3",
+      "bytes": 113
+    },
+    {
+      "path": "fixtures/valid/reference-case.ttl",
+      "sha256": "3fd0914e968179ad81e617566ff2bb7107d2fa0e1044a2465a4a9358e01baee1",
+      "bytes": 893
+    },
+    {
+      "path": "ontology/tmo-le.ttl",
+      "sha256": "9a95c3811d9cae9cb562b316c5c53bb9060ec68f17f5c0c7ca08242221dc2efb",
+      "bytes": 8708
+    },
+    {
+      "path": "provenance/TMO-LE-PROVENANCE.json",
+      "sha256": "5482940c4920f602b7e9fa139d8cfacba5a5cd39acbf107f5b86dd7fa1268f44",
+      "bytes": 1017
+    },
+    {
+      "path": "provenance/TMO-LE-PROVENANCE.sig",
+      "sha256": "d19f087b22a6a389f4ddb2e4f2f4c21aec6b65e1fd8c23afd37663810a072b15",
+      "bytes": 64
+    },
+    {
+      "path": "provenance/TMO-LE-provenance-public.pem",
+      "sha256": "123359a4b02b43b112614913325436b86e24c6927221611b4d75899a85a37936",
+      "bytes": 113
+    },
+    {
+      "path": "queries/LE-CQ-01-role-attribution.rq",
+      "sha256": "e8b1f7779236800042711502d1719f4fd16959310795f698ec99825f9c0de0f8",
+      "bytes": 138
+    },
+    {
+      "path": "queries/LE-CQ-02-condition-vector.rq",
+      "sha256": "c4075d9b1f9e5c67144251eac17c691429b9ba7aafff23a80c8f5446a1ade6ad",
+      "bytes": 114
+    },
+    {
+      "path": "queries/LE-CQ-03-legal-separation.rq",
+      "sha256": "9b33783fac046919a8fcc1eb979f178f38279ede805a5ea9f98a854a97e39b1d",
+      "bytes": 99
+    },
+    {
+      "path": "requirements-ci.txt",
+      "sha256": "2140e54a649e5e45270a5c604619a1277453f42ff5e77b2d1fa98c11623cddcf",
+      "bytes": 59
+    },
+    {
+      "path": "shapes/action-consequence.shacl.ttl",
+      "sha256": "a7a212182e18ea5d6c70c02f49f097c739b0114c7523a3cd96344c89ba4e2583",
+      "bytes": 2544
+    },
+    {
+      "path": "shapes/actor-attribution.shacl.ttl",
+      "sha256": "a7a212182e18ea5d6c70c02f49f097c739b0114c7523a3cd96344c89ba4e2583",
+      "bytes": 2544
+    },
+    {
+      "path": "shapes/actor-projection.shacl.ttl",
+      "sha256": "a7a212182e18ea5d6c70c02f49f097c739b0114c7523a3cd96344c89ba4e2583",
+      "bytes": 2544
+    },
+    {
+      "path": "shapes/condition-vector.shacl.ttl",
+      "sha256": "a7a212182e18ea5d6c70c02f49f097c739b0114c7523a3cd96344c89ba4e2583",
+      "bytes": 2544
+    },
+    {
+      "path": "shapes/evidence-weight.shacl.ttl",
+      "sha256": "a7a212182e18ea5d6c70c02f49f097c739b0114c7523a3cd96344c89ba4e2583",
+      "bytes": 2544
+    },
+    {
+      "path": "shapes/fact-capture.shacl.ttl",
+      "sha256": "a7a212182e18ea5d6c70c02f49f097c739b0114c7523a3cd96344c89ba4e2583",
+      "bytes": 2544
+    },
+    {
+      "path": "shapes/fact-qualification.shacl.ttl",
+      "sha256": "a7a212182e18ea5d6c70c02f49f097c739b0114c7523a3cd96344c89ba4e2583",
+      "bytes": 2544
+    },
+    {
+      "path": "shapes/reference-rotation.shacl.ttl",
+      "sha256": "a7a212182e18ea5d6c70c02f49f097c739b0114c7523a3cd96344c89ba4e2583",
+      "bytes": 2544
+    },
+    {
+      "path": "shapes/role-mapping.shacl.ttl",
+      "sha256": "a7a212182e18ea5d6c70c02f49f097c739b0114c7523a3cd96344c89ba4e2583",
+      "bytes": 2544
+    },
+    {
+      "path": "shapes/tmo-le.shacl.ttl",
+      "sha256": "a7a212182e18ea5d6c70c02f49f097c739b0114c7523a3cd96344c89ba4e2583",
+      "bytes": 2544
+    },
+    {
+      "path": "validation/TMO-LE-Conformance-Results.json",
+      "sha256": "4ffa47aee7d6addaaf0e63aef0d7b167bb0412f86a98655f2b1d1a606b1035b3",
+      "bytes": 1106
+    },
+    {
+      "path": "validation/TMO-LE-Conformance-Run.log",
+      "sha256": "4ffa47aee7d6addaaf0e63aef0d7b167bb0412f86a98655f2b1d1a606b1035b3",
+      "bytes": 1106
+    },
+    {
+      "path": "validation/checksum-verification.txt",
+      "sha256": "7046301403e1e83b8f1f946aa2bd532688403b8d58b897e82bcf70a7b8fe4531",
+      "bytes": 1069
+    },
+    {
+      "path": "validation/provenance-verification.txt",
+      "sha256": "0fd23954193f64e60f5b4b5f381cd1ea9d580aece00a6bbbc98e664302ce6b79",
+      "bytes": 32
+    },
+    {
+      "path": "validation/validate_tmo_le.py",
+      "sha256": "e2462916179032e6aaebf42c570b76e927aa5b8d2e6e62b3bd073b9572bb884b",
+      "bytes": 1714
+    }
+  ],
+  "conformance_result": "PASS",
+  "provenance_signature_verified": true,
+  "identity_assurance": "SELF_ASSERTED",
+  "operational_validation": "NOT_ESTABLISHED",
+  "certification_scope": "REFERENCE_IMPLEMENTATION_ONLY"
+}
