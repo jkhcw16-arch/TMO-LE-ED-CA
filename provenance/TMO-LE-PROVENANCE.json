@@ -1,0 +1,28 @@
+{
+  "schema": "TMO-LE-PROVENANCE-0.1",
+  "subject": "TMO-LE v0.1.0 candidate",
+  "provenance_principal": {
+    "name": "Jamie Kinney",
+    "claim_type": "self-asserted release attribution"
+  },
+  "identity_assurance": "SELF_ASSERTED",
+  "signed_subjects": [
+    {
+      "path": "ontology/tmo-le.ttl",
+      "sha256": "9a95c3811d9cae9cb562b316c5c53bb9060ec68f17f5c0c7ca08242221dc2efb"
+    },
+    {
+      "path": "shapes/tmo-le.shacl.ttl",
+      "sha256": "a7a212182e18ea5d6c70c02f49f097c739b0114c7523a3cd96344c89ba4e2583"
+    },
+    {
+      "path": "expected/competency-oracles.json",
+      "sha256": "de4ce263d0843dc7309285c65125a5358a2f4a38bb3e1ccd889fd3a829818625"
+    },
+    {
+      "path": "validation/TMO-LE-Conformance-Results.json",
+      "sha256": "4ffa47aee7d6addaaf0e63aef0d7b167bb0412f86a98655f2b1d1a606b1035b3"
+    }
+  ],
+  "scope_note": "Signature authenticates this digest set under the release key; it does not establish factual truth, legal validity, or independently verified real-world identity."
+}
