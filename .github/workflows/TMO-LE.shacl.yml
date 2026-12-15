@@ -2,11 +2,30 @@ name: TMO-LE Validation
 
 on: [push, pull_request, workflow_dispatch]
 
+permissions:
+  contents: read
+
 jobs:
   validate:
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: packages/le/shacl
     steps:
-      - uses: actions/checkout@v4
+      - name: Checkout exact SHA-256 commit
+        working-directory: ${{ github.workspace }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          git init --object-format=sha256 .
+          git remote add origin "${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}.git"
+          auth=$(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)
+          echo "::add-mask::$auth"
+          git -c "http.extraHeader=Authorization: Basic $auth" fetch --no-tags --depth=1 origin "$GITHUB_REF"
+          git checkout --detach "$GITHUB_SHA"
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-parse --show-object-format)" = sha256
 
       - uses: actions/setup-python@v5
         with:
@@ -26,4 +45,4 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: TMO-LE-validation
-          path: validation/TMO-LE-Conformance-Results.json
+          path: packages/le/shacl/validation/TMO-LE-Conformance-Results.json
