@@ -1,0 +1,62 @@
+name: TMO-LE release package validation
+on:
+  push:
+    branches: [ci/release-package-validation]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Download draft assets and verify pinned archive
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api repos/$GITHUB_REPOSITORY/releases/482627909 > release.json
+          python - <<'PY'
+          import json, subprocess, hashlib
+          r=json.load(open('release.json'))
+          assert r['target_commitish']=='4058702446130a63bbd6ae4b9d1ef560c56e38474a3ab458ca57da7f2cbae4b0'
+          expected={
+            'TMO-LE-v0.1.0-CANDIDATE.zip':'0efb1a3900a2462443a2addaa34bcdc584cea3bbf2b533d2a333fe98f6aaf35e',
+            'TMO-LE-v0.1.0-CANDIDATE.zip.sha256':'6feada7a020aa8e396ece9999ec0bcc7f4b0b39d865b0641c999217a02e894db'}
+          for name,digest in expected.items():
+              matches=[a for a in r['assets'] if a.get('digest')=='sha256:'+digest]
+              assert len(matches)==1, name
+              with open(name,'wb') as f:
+                  subprocess.run(['gh','api',matches[0]['url'],'-H','Accept: application/octet-stream'],stdout=f,check=True)
+              assert hashlib.sha256(open(name,'rb').read()).hexdigest()==digest
+          PY
+          sha256sum -c TMO-LE-v0.1.0-CANDIDATE.zip.sha256
+          unzip -q TMO-LE-v0.1.0-CANDIDATE.zip -d candidate
+      - name: Verify archive contents and run packaged validation
+        working-directory: candidate
+        run: |
+          set -euo pipefail
+          sha256sum -c release/SHA256SUMS.txt
+          echo '123359a4b02b43b112614913325436b86e24c6927221611b4d75899a85a37936  provenance/TMO-LE-provenance-public.pem' | sha256sum -c
+          openssl pkeyutl -verify -pubin -inkey provenance/TMO-LE-provenance-public.pem -rawin -in provenance/TMO-LE-PROVENANCE.json -sigfile provenance/TMO-LE-PROVENANCE.sig
+          python -m pip install -r requirements-ci.txt
+          python -m pip check
+          python validation/validate_tmo_le.py
+          python - <<'PY'
+          import json, hashlib
+          from pathlib import Path
+          p=json.loads(Path('provenance/TMO-LE-PROVENANCE.json').read_text())
+          assert len(p['signed_subjects'])==4
+          for s in p['signed_subjects']:
+              assert hashlib.sha256(Path(s['path']).read_bytes()).hexdigest()==s['sha256'], s['path']
+              print(s['path'], 'OK')
+          r=json.loads(Path('validation/TMO-LE-Conformance-Results.json').read_text())
+          assert r['status']=='PASS' and len(r['fixtures'])==4 and len(r['queries'])==3
+          assert all(x['pass'] for x in [*r['fixtures'].values(),*r['queries'].values()])
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: packaged-conformance
+          path: candidate/validation/TMO-LE-Conformance-Results.json
