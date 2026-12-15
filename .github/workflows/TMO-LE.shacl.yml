@@ -1,0 +1,58 @@
+name: TMO-LE Validation
+
+on: [push, pull_request, workflow_dispatch]
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: packages/le/shacl
+    steps:
+      - name: Checkout exact SHA-256 commit
+        working-directory: ${{ github.workspace }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          git init --object-format=sha256 .
+          git remote add origin "${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}.git"
+          auth=$(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)
+          echo "::add-mask::$auth"
+          git -c "http.extraHeader=Authorization: Basic $auth" fetch --no-tags --depth=1 origin "$GITHUB_REF"
+          git checkout --detach "$GITHUB_SHA"
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-parse --show-object-format)" = sha256
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install validation dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements-ci.txt
+          pip check
+
+      - name: Execute validation
+        run: python validation/validate_tmo_le.py
+
+      - name: Authenticate Ed25519 release provenance
+        run: python validation/verify_provenance.py
+      - name: Verify signed candidate subject digests
+        run: |
+          sha256sum --check <<'EOF'
+          9a95c3811d9cae9cb562b316c5c53bb9060ec68f17f5c0c7ca08242221dc2efb  ontology/tmo-le.ttl
+          a7a212182e18ea5d6c70c02f49f097c739b0114c7523a3cd96344c89ba4e2583  shapes/tmo-le.shacl.ttl
+          de4ce263d0843dc7309285c65125a5358a2f4a38bb3e1ccd889fd3a829818625  expected/competency-oracles.json
+          4ffa47aee7d6addaaf0e63aef0d7b167bb0412f86a98655f2b1d1a606b1035b3  validation/TMO-LE-Conformance-Results.json
+          EOF
+      - name: Upload validation evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: TMO-LE-validation
+          path: packages/le/shacl/validation/TMO-LE-Conformance-Results.json
