@@ -40,6 +40,8 @@ jobs:
       - name: Execute validation
         run: python validation/validate_tmo_le.py
 
+      - name: Authenticate Ed25519 release provenance
+        run: python validation/verify_provenance.py
       - name: Verify signed candidate subject digests
         run: |
           sha256sum --check <<'EOF'
